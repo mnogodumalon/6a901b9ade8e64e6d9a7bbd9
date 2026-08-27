@@ -1,0 +1,8 @@
+- Mitarbeiterverwaltung (mitarbeiterverwaltung): vorgesetzter[applookup/select], vorname[string/text], nachname[string/text], email[string/email], telefon[string/tel], abteilung[string/text], position[string/text], urlaubstage_gesamt[number], urlaubstage_genommen[number], urlaubstage_verbleibend[number]
+  → vorgesetzter links to app_id 6a901b7ef3bd9ea8afe3c8a0
+- Vertretungsregelungen (vertretungsregelungen): verfuegbar_von[date/date], verfuegbar_bis[date/date], bemerkungen_vertretung[string/textarea], zu_vertretende_person[applookup/select], vertretung_person[applookup/select]
+  → zu_vertretende_person links to app_id 6a901b7ef3bd9ea8afe3c8a0
+  → vertretung_person links to app_id 6a901b7ef3bd9ea8afe3c8a0
+- Abwesenheitsanträge (abwesenheitsantraege): abwesenheit_von[date/date], abwesenheit_bis[date/date], abwesenheitsgrund[lookup/select], bemerkungen_antrag[string/textarea], genehmigungsstatus[lookup/select], kommentar_vorgesetzter[string/textarea], antragsteller[applookup/select], vertretungsregelung[applookup/select]
+  → antragsteller links to app_id 6a901b7ef3bd9ea8afe3c8a0
+  → vertretungsregelung links to app_id 6a901b8107a178f8877d6218

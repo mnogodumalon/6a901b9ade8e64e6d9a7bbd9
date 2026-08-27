@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "forms": [
+    {
+      "entity": "mitarbeiterverwaltung",
+      "app_id": "6a901b7ef3bd9ea8afe3c8a0",
+      "path": "/rest/apps/6a901b7ef3bd9ea8afe3c8a0/records",
+      "allowed_fields": [
+        "vorname",
+        "nachname",
+        "email",
+        "telefon",
+        "abteilung",
+        "position",
+        "urlaubstage_gesamt",
+        "urlaubstage_genommen",
+        "urlaubstage_verbleibend"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Mitarbeiterverwaltung — Formular"
+    },
+    {
+      "entity": "vertretungsregelungen",
+      "app_id": "6a901b8107a178f8877d6218",
+      "path": "/rest/apps/6a901b8107a178f8877d6218/records",
+      "allowed_fields": [
+        "verfuegbar_von",
+        "verfuegbar_bis",
+        "bemerkungen_vertretung"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Vertretungsregelungen — Formular"
+    },
+    {
+      "entity": "abwesenheitsantraege",
+      "app_id": "6a901b82754d311db2c0682a",
+      "path": "/rest/apps/6a901b82754d311db2c0682a/records",
+      "allowed_fields": [
+        "abwesenheit_von",
+        "abwesenheit_bis",
+        "abwesenheitsgrund",
+        "bemerkungen_antrag",
+        "genehmigungsstatus",
+        "kommentar_vorgesetzter"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Abwesenheitsanträge — Formular"
+    }
+  ]
+}
