@@ -6,7 +6,6 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBusProvider } from '@/components/ErrorBus';
 import { Layout } from '@/components/Layout';
 import DashboardOverview from '@/pages/DashboardOverview';
-import { WorkflowPlaceholders } from '@/components/WorkflowPlaceholders';
 import AdminPage from '@/pages/AdminPage';
 import MitarbeiterverwaltungPage from '@/pages/MitarbeiterverwaltungPage';
 import VertretungsregelungenPage from '@/pages/VertretungsregelungenPage';
@@ -17,6 +16,8 @@ import PublicFormAbwesenheitsantraege from '@/pages/public/PublicForm_Abwesenhei
 // <public:imports>
 // </public:imports>
 // <custom:imports>
+const AbwesenheitBeantragenPage = lazy(() => import('@/pages/intents/AbwesenheitBeantragenPage'));
+const AntragGenehmigenPage = lazy(() => import('@/pages/intents/AntragGenehmigenPage'));
 // </custom:imports>
 
 export default function App() {
@@ -32,12 +33,14 @@ export default function App() {
               {/* <public:routes> */}
               {/* </public:routes> */}
               <Route element={<Layout />}>
-                <Route index element={<><div className="mb-8"><WorkflowPlaceholders /></div><DashboardOverview /></>} />
+                <Route index element={<DashboardOverview />} />
                 <Route path="mitarbeiterverwaltung" element={<MitarbeiterverwaltungPage />} />
                 <Route path="vertretungsregelungen" element={<VertretungsregelungenPage />} />
                 <Route path="abwesenheitsantraege" element={<AbwesenheitsantraegePage />} />
                 <Route path="admin" element={<AdminPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/abwesenheit-beantragen" element={<Suspense fallback={null}><AbwesenheitBeantragenPage /></Suspense>} />
+                <Route path="intents/antrag-genehmigen" element={<Suspense fallback={null}><AntragGenehmigenPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>

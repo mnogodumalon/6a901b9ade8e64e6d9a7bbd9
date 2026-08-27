@@ -6,7 +6,7 @@ import { LivingAppsService, createRecordUrl, extractRecordId } from '@/services/
 import { formatDate } from '@/lib/formatters';
 import { useState, useMemo } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { IconAlertCircle, IconTool, IconRefresh, IconCheck, IconPlus, IconPencil, IconTrash, IconCalendar, IconUser, IconClock, IconCircleCheck, IconCircleX, IconHourglass, IconUsers, IconBeach } from '@tabler/icons-react';
+import { IconAlertCircle, IconTool, IconRefresh, IconCheck, IconPlus, IconPencil, IconTrash, IconCalendar, IconUser, IconClock, IconCircleCheck, IconCircleX, IconHourglass, IconUsers, IconBeach, IconChevronRight, IconClipboardCheck } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { StatCard } from '@/components/StatCard';
@@ -143,6 +143,34 @@ export default function DashboardOverview() {
 
   return (
     <div className="space-y-6">
+      {/* Workflow Navigation */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="#/intents/abwesenheit-beantragen" className="block bg-card border border-border border-l-4 border-l-primary rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <IconBeach size={18} className="text-primary" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold text-sm truncate">Abwesenheit beantragen</div>
+              <div className="text-xs text-muted-foreground truncate">Mitarbeiter wählen, Zeitraum + Vertretung einrichten</div>
+            </div>
+            <IconChevronRight size={16} className="text-muted-foreground shrink-0" />
+          </div>
+        </a>
+        <a href="#/intents/antrag-genehmigen" className="block bg-card border border-border border-l-4 border-l-primary rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <IconClipboardCheck size={18} className="text-primary" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold text-sm truncate">Anträge genehmigen</div>
+              <div className="text-xs text-muted-foreground truncate">Ausstehende Anträge prüfen, kommentieren & entscheiden</div>
+            </div>
+            <IconChevronRight size={16} className="text-muted-foreground shrink-0" />
+          </div>
+        </a>
+      </div>
+
       {/* KPI Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard
